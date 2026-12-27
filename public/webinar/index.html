@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Editing Webinar · MMH Galaxyy</title>
+<meta name="description" content="1-hour live webinar: edit videos like a pro with Claude. Sunday 3 Jan 2027, 3 PM IST. ₹59 for the first 30 seats.">
+<meta property="og:title" content="Edit like a pro with Claude · Live webinar">
+<meta property="og:description" content="Sun 3 Jan 2027, 3 PM IST · 1 hour live · ₹59 for the first 30 seats.">
+<meta property="og:image" content="https://mmhgalaxyy.com/profile.png">
+<link rel="icon" type="image/png" href="/profile.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=MonteCarlo&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#4444f4; --primary-2:#60a5fa; --deep:#2c2b9e;
+    --text:#f8fafc; --muted:#94a3b8; --dim:#64748b;
+    --glass:rgba(10,10,15,.62); --line:rgba(255,255,255,.07); --line-blue:rgba(68,68,244,.28);
+    --ok:#4ade80; --err:#f87171;
+    --sf:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#000;color:var(--text);font-family:var(--sf);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Inter,sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+
+  /* ---- mmhgalaxyy.com background: breathing light rays + vignette ---- */
+  .rays{position:fixed;inset:0;pointer-events:none;z-index:-3;overflow:hidden}
+  .glow{position:absolute;top:-50vh;left:-50vw;width:200vw;height:200vh;
+    -webkit-mask-image:radial-gradient(circle at 150vw 50vh,#000 0%,transparent 60vw);
+            mask-image:radial-gradient(circle at 150vw 50vh,#000 0%,transparent 60vw);
+    animation:breathe 12s ease-in-out infinite alternate}
+  .o1{background:repeating-linear-gradient(315deg,transparent 0,transparent 80px,rgba(30,58,138,.4) 85px,rgba(30,64,175,.6) 120px,transparent 125px,transparent 300px)}
+  .o2{background:repeating-linear-gradient(315deg,transparent 0,transparent 150px,rgba(23,37,84,.3) 150px,rgba(30,58,138,.5) 180px,transparent 185px,transparent 220px);animation-delay:-4s}
+  .o3{background:repeating-linear-gradient(315deg,transparent 0,transparent 40px,rgba(30,64,175,.7) 42px,rgba(30,58,138,.3) 60px,transparent 65px,transparent 120px);animation-delay:-8s}
+  @keyframes breathe{0%{transform:translate(0,0) scale(1);opacity:.15}50%{transform:translate(-2%,3%) scale(1.05);opacity:.3}100%{transform:translate(2%,-2%) scale(1.02);opacity:.2}}
+  .vignette{position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(circle at center,transparent 40%,rgba(0,0,0,.85) 100%),linear-gradient(180deg,rgba(17,26,67,.35) 0%,rgba(0,0,0,.5) 100%)}
+
+  /* ---- header ---- */
+  header{max-width:1100px;margin:0 auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:4px}
+  .brand img{height:52px;width:auto}
+  .brand .w1{display:block;font-weight:900;font-size:1.5rem;letter-spacing:.13em;line-height:1;text-shadow:0 0 12px rgba(255,255,255,.4)}
+  .brand .w2{display:block;font-weight:600;font-size:.68rem;letter-spacing:.3em;line-height:1;margin-top:4px;color:var(--primary)}
+  .navpill{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(5,5,5,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line-blue);box-shadow:0 10px 30px rgba(0,0,0,.5);font-weight:500;font-size:.95rem;transition:color .3s}
+  .navpill img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+  .navpill:hover{color:var(--primary-2)}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+
+  /* ---- hero ---- */
+  .hero{text-align:center;padding:56px 0 40px}
+  .chip{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;background:#000;border:1px solid rgba(255,255,255,.06);border-radius:999px;font-weight:600;font-size:.92rem}
+  .chip .live{display:inline-flex;align-items:center;gap:8px;color:#fff}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 10px #ef4444;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .chip .arrow{background:linear-gradient(90deg,#60a5fa,#3b82f6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .chip .blue{color:var(--primary)}
+  h1{font-size:clamp(2.5rem,7.4vw,4.9rem);font-weight:800;letter-spacing:-.03em;margin:26px auto 20px;max-width:900px}
+  h1 .accent{color:var(--primary)}
+  h1 .cursive{font-family:MonteCarlo,cursive;font-weight:400;letter-spacing:2px;color:#fff;text-shadow:0 0 20px rgba(96,165,250,.45);font-size:1.12em;padding:0 .06em}
+  .lede{font-size:clamp(1.02rem,2.2vw,1.22rem);color:var(--muted);max-width:640px;margin:0 auto}
+
+  /* countdown */
+  .count{display:flex;justify-content:center;gap:12px;margin:34px 0 8px}
+  .count div{min-width:78px;padding:14px 10px 10px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .count b{display:block;font-family:Inter,sans-serif;font-size:2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .count small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .when{color:var(--muted);font-size:.95rem;margin-top:10px}
+  .when b{color:#fff;font-weight:600}
+
+  /* ---- glow button (mmhgalaxyy hero button) ---- */
+  .gbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:1.05rem 2.6rem;border-radius:999px;background:#000;color:#fff;font-weight:600;font-size:1.08rem;font-family:var(--sf);border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .3s,box-shadow .3s}
+  .gbtn::before{content:"";position:absolute;width:160%;height:500%;top:-200%;left:-30%;z-index:-2;
+    background:conic-gradient(from 0deg,rgba(68,68,244,0) 60%,#4444f4 88%,#60a5fa 94%,rgba(68,68,244,0) 100%);animation:spin 4s linear infinite}
+  .gbtn::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:#000;z-index:-1;transition:background .3s}
+  .gbtn:hover{transform:translateY(-2px);box-shadow:0 0 25px rgba(68,68,244,.6)}
+  .gbtn:hover::before{animation-duration:1.5s;background:conic-gradient(from 0deg,rgba(68,68,244,0) 20%,#4444f4 50%,#9333ea 60%,rgba(68,68,244,0) 80%)}
+  .gbtn.solid::after{background:linear-gradient(180deg,#4b4bf6,#3434d8)}
+  .gbtn.solid:hover::after{background:linear-gradient(180deg,#5555ff,#3c3ce6)}
+  .gbtn.full{width:100%}
+  .gbtn:disabled{opacity:.55;cursor:wait;transform:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ghost{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;padding:.95rem;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--text);font:600 1rem var(--sf);cursor:pointer;transition:border-color .3s,color .3s}
+  .ghost:hover{border-color:var(--line-blue);color:var(--primary-2)}
+  .hero .gbtn{margin-top:30px}
+
+  /* ---- facts ---- */
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 0}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .fact{padding:18px 20px;min-width:0}
+  .fact small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+  .fact b{font-weight:600;font-size:1.02rem}
+
+  /* ---- sections ---- */
+  section{margin-top:84px}
+  .kicker{text-align:center;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--primary);font-weight:700}
+  h2{text-align:center;font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:800;letter-spacing:-.02em;margin:10px 0 12px}
+  h2 .accent{color:var(--primary)}
+  .sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 36px}
+
+  .learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .learn .card{padding:24px;transition:transform .3s,border-color .3s,background .3s}
+  .learn .card:hover{transform:translateY(-4px);border-color:var(--line-blue);background:rgba(20,20,40,.7)}
+  .num{font-family:Inter,sans-serif;font-weight:800;font-size:.85rem;color:var(--primary);letter-spacing:.08em}
+  .learn h3{font-size:1.08rem;font-weight:700;margin:10px 0 6px}
+  .learn p{color:var(--dim);font-size:.93rem;line-height:1.55}
+
+  /* ---- teacher ---- */
+  .who{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:30px;
+    background:linear-gradient(145deg,rgba(20,20,40,.8),rgba(68,68,244,.1));border:1px solid var(--line-blue);border-radius:28px}
+  .who img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid rgba(68,68,244,.5);box-shadow:0 0 30px rgba(68,68,244,.35)}
+  .who h3{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+  .who p{color:var(--muted)}
+  .who a{color:var(--primary-2);font-weight:600}
+  .stats{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap}
+  .stats b{display:block;font-family:Inter,sans-serif;font-size:1.6rem;font-weight:800;line-height:1.1}
+  .stats small{color:var(--dim);font-size:.82rem}
+
+  /* ---- register ---- */
+  .reg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+  .price{position:relative;padding:30px;border-radius:28px;overflow:hidden;isolation:isolate;background:#000}
+  .price::before{content:"";position:absolute;width:220%;height:220%;top:-60%;left:-60%;z-index:-2;background:conic-gradient(from 0deg,transparent 65%,#4444f4 85%,#60a5fa 92%,transparent 100%);animation:spin 6s linear infinite}
+  .price::after{content:"";position:absolute;inset:1.5px;border-radius:27px;z-index:-1;background:linear-gradient(160deg,#0b0b18 0%,#05050a 100%)}
+  .price .tag{display:inline-block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--primary-2);background:rgba(68,68,244,.14);border:1px solid var(--line-blue);padding:5px 12px;border-radius:999px}
+  .price .big{display:flex;align-items:baseline;gap:12px;margin:18px 0 4px}
+  .price .big b{font-family:Inter,sans-serif;font-size:4rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .price .big s{color:var(--dim);font-size:1.4rem}
+  .price .note{color:var(--muted);font-size:.95rem}
+  .price ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+  .price li{display:flex;gap:10px;align-items:flex-start;color:#cbd5e1;font-size:.95rem}
+  .price li svg{flex:none;margin-top:3px}
+
+  .form{padding:28px}
+  .steps{display:flex;gap:8px;margin-bottom:22px}
+  .steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.08);transition:background .4s}
+  .steps i.on{background:linear-gradient(90deg,#4444f4,#60a5fa)}
+  .stitle{font-family:Inter,sans-serif;font-size:1.25rem;font-weight:700}
+  .shint{color:var(--dim);font-size:.9rem;margin-top:2px}
+  label{display:block;font-size:.86rem;font-weight:600;color:#cbd5e1;margin:16px 0 7px}
+  input{width:100%;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--text);font:400 1rem var(--sf);padding:.9rem 1.05rem;border-radius:14px;outline:none;transition:border-color .25s,box-shadow .25s}
+  input::placeholder{color:#475569}
+  input:focus{border-color:rgba(68,68,244,.7);box-shadow:0 0 0 4px rgba(68,68,244,.15)}
+  .form .gbtn{margin-top:22px}
+  .err{color:var(--err);font-size:.9rem;margin-top:12px}
+  .hide{display:none!important}
+  .pane{animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  .or{display:flex;align-items:center;gap:12px;margin:22px 0 4px;color:var(--dim);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .qrwrap{position:relative;width:min(290px,100%);aspect-ratio:1;margin:22px auto 0;border-radius:28px;padding:3px;overflow:hidden;isolation:isolate;
+    box-shadow:0 0 40px rgba(68,68,244,.45),0 0 90px rgba(96,165,250,.22);animation:qrpulse 3s ease-in-out infinite}
+  .qrwrap::before{content:"";position:absolute;width:180%;height:180%;top:-40%;left:-40%;z-index:-1;
+    background:conic-gradient(from 0deg,transparent 0%,#4444f4 18%,#60a5fa 30%,transparent 48%,transparent 52%,#4444f4 68%,#60a5fa 80%,transparent 100%);animation:spin 4s linear infinite}
+  .qr{width:100%;height:100%;padding:18px;background:#fff;border-radius:25px;display:flex;align-items:center;justify-content:center}
+  .qr svg{display:block;width:100%;height:100%}
+  @keyframes qrpulse{50%{box-shadow:0 0 60px rgba(68,68,244,.65),0 0 120px rgba(96,165,250,.32)}}
+  .qrcap{text-align:center;margin-top:16px;font-weight:600}
+  .qrcap small{display:block;color:var(--dim);font-weight:400;font-size:.86rem;margin-top:2px}
+  .apps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .apps span{font-size:.78rem;color:#cbd5e1;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .gbtn, .gbtn *{font-family:Inter,sans-serif}
+  .gbtn{gap:0;white-space:pre-wrap}
+  .small{color:var(--dim);font-size:.84rem;margin-top:8px}
+  .done{text-align:center;padding:10px 0}
+  .tick{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);box-shadow:0 0 30px rgba(74,222,128,.2)}
+  .done p{color:var(--muted);margin:8px 0 4px}
+
+  /* ---- faq ---- */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+  details{padding:18px 22px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--primary);font-size:1.3rem;line-height:1;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+
+  footer{margin-top:90px;padding-top:34px;border-top:1px solid var(--line);text-align:center;color:#475569;font-size:.88rem}
+  footer .brandtxt{font-weight:900;font-size:1.25rem;color:#fff;letter-spacing:-.02em}
+  footer .brandtxt span{font-weight:600;font-size:.78rem;letter-spacing:.3em;color:var(--primary);margin-left:8px}
+  footer a{color:var(--muted)}
+
+  /* sticky mobile CTA */
+  .sticky{position:fixed;left:16px;right:16px;bottom:14px;z-index:50;display:none}
+  .sticky .gbtn{width:100%;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+
+  @media (max-width:900px){
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .learn{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .reg{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    header{padding:16px}
+    .brand img{height:40px}.brand .w1{font-size:1.15rem}.brand .w2{font-size:.56rem}
+    .navpill{font-size:.85rem;padding:5px 12px 5px 5px}.navpill img{width:26px;height:26px}
+    .wrap{padding:0 16px 90px}
+    .hero{padding:34px 0 24px}
+    .count{gap:8px}.count div{min-width:0;flex:1;padding:12px 6px 8px}.count b{font-size:1.6rem}
+    .learn{grid-template-columns:1fr}
+    .who{grid-template-columns:1fr;text-align:center;padding:26px 20px}
+    .who img{margin:0 auto;width:96px;height:96px}.stats{justify-content:center}
+    .price{padding:24px}.price .big b{font-size:3.3rem}
+    .form{padding:22px 18px}
+    .qrbox{flex-direction:column;text-align:center}
+    section{margin-top:64px}
+    .sticky.show{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="rays"><div class="glow o1"></div><div class="glow o2"></div><div class="glow o3"></div></div>
+<div class="vignette"></div>
+
+<header>
+  <a class="brand" href="https://mmhgalaxyy.com/">
+    <img src="/logo.png" alt="">
+    <span><span class="w1">MMH</span><span class="w2">GALAXYY</span></span>
+  </a>
+  <a class="navpill" href="#register"><img src="/profile.png" alt="">Register</a>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="chip"><span class="live"><span class="dot"></span>Live webinar</span><span class="arrow">→</span><span>Sun, 3 Jan</span><span class="arrow">→</span><span class="blue">3 PM IST</span></span>
+    <h1>Edit videos like a <span class="cursive">pro</span><br><span class="accent">with Claude.</span></h1>
+    <p class="lede">In 1 hour I'll show you the exact workflow I use to edit in minutes what used to take me days. Plus my Claude skills and all my resources.</p>
+
+    <div class="count" id="count" aria-label="Time until the webinar">
+      <div><b id="cd-d">00</b><small>Days</small></div>
+      <div><b id="cd-h">00</b><small>Hours</small></div>
+      <div><b id="cd-m">00</b><small>Min</small></div>
+      <div><b id="cd-s">00</b><small>Sec</small></div>
+    </div>
+    <p class="when"><b>Sunday, 3 January 2027 · 3:00 PM IST</b> · online, link sent on WhatsApp</p>
+
+    <a class="gbtn" href="#register">Reserve my seat for ₹<span class="amt">59</span></a>
+  </div>
+
+  <div class="facts">
+    <div class="card fact"><small>Date</small><b>Sun, 3 Jan 2027</b></div>
+    <div class="card fact"><small>Time</small><b>3:00 PM IST</b></div>
+    <div class="card fact"><small>Duration</small><b>1 hour, live</b></div>
+    <div class="card fact"><small>Where</small><b>Online · WhatsApp link</b></div>
+  </div>
+
+  <section>
+    <p class="kicker">Inside the webinar</p>
+    <h2>What you'll <span class="accent">learn</span></h2>
+    <p class="sub">No theory. The same system behind my last 60 posts, shown live.</p>
+    <div class="learn">
+      <div class="card"><span class="num">01</span><h3>My exact Claude workflow</h3><p>Step by step, from raw clip to a finished edit.</p></div>
+      <div class="card"><span class="num">02</span><h3>Copy any editing style</h3><p>Give Claude a video you love and apply that style to yours.</p></div>
+      <div class="card"><span class="num">03</span><h3>Pro-level finish</h3><p>Motion graphics, sound design, pacing and typography with Claude.</p></div>
+      <div class="card"><span class="num">04</span><h3>My skills and resources</h3><p>The Claude skills I built and the resources I use daily.</p></div>
+      <div class="card"><span class="num">05</span><h3>The cheaper alternative</h3><p>Can't pay for Claude every month? A cheaper model that works.</p></div>
+      <div class="card"><span class="num">06</span><h3>Turn it into income</h3><p>Sell it as a service or freelance beside your job.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="who">
+      <img src="/profile.png" alt="Mohammad (MMH)">
+      <div>
+        <h3>Hi, I'm Mohammad (MMH)</h3>
+        <p>I spent 8 months learning DaVinci Resolve and many sleepless nights delivering client edits. Now I train Claude to do those edits in minutes. Don't trust me, check the work: <a href="https://www.instagram.com/m.m.h.157/" target="_blank" rel="noopener">@m.m.h.157</a>.</p>
+        <div class="stats">
+          <div><b>60+</b><small>posts edited with Claude</small></div>
+          <div><b>8 months</b><small>of DaVinci, now minutes</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register">
+    <p class="kicker">Register</p>
+    <h2>Book your <span class="accent">seat</span></h2>
+    <p class="sub">3 quick steps. Pay by UPI, get the link on WhatsApp.</p>
+
+    <div class="reg">
+      <div class="price">
+        <span class="tag" id="tag">Early bird · first 30 seats</span>
+        <div class="big"><b>₹<span class="amt">59</span></b><s id="strike">₹99</s></div>
+        <p class="note" id="priceNote">Price goes to ₹99 after the first 30 seats.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1 hour live, with questions at the end</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>My full Claude editing workflow</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>My Claude skills and resources</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The cheaper model alternative</li>
+        </ul>
+      </div>
+
+      <div class="card form">
+        <div class="steps"><i class="on" id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+
+        <!-- Step 1 -->
+        <form id="s1" class="pane" novalidate>
+          <div class="stitle">Your details</div>
+          <div class="shint">So I can send you the webinar link.</div>
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="name" placeholder="Your name" required>
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required>
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+          <p class="err hide" id="e1"></p>
+          <button class="gbtn solid full" type="submit">Continue to payment →</button>
+        </form>
+
+        <!-- Step 2 -->
+        <div id="s2" class="pane hide">
+          <div class="stitle">Pay ₹<span class="amt">59</span> by UPI</div>
+          <div class="shint">Scan the QR, or tap the button if you're on your phone.</div>
+          <div class="qrwrap"><div class="qr"><svg viewBox="0 0 370 370" class="segno"><path transform="scale(10)" class="qrline" stroke="#000" d="M0 0.5h7m2 0h1m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h5m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h2m5 0h1m3 0h1m1 0h2m-28 1h1m1 0h5m4 0h2m1 0h2m2 0h5m1 0h3m1 0h1m1 0h5m-35 1h2m1 0h1m4 0h1m1 0h2m2 0h3m4 0h1m3 0h1m1 0h2m1 0h2m1 0h2m-35 1h1m1 0h1m2 0h2m1 0h2m1 0h3m3 0h1m2 0h1m2 0h2m2 0h1m3 0h1m3 0h2m-36 1h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m3 0h1m-34 1h6m1 0h2m5 0h1m4 0h4m1 0h2m1 0h4m2 0h1m-37 1h4m3 0h2m2 0h2m1 0h1m1 0h3m1 0h2m4 0h1m2 0h1m1 0h1m1 0h2m1 0h1m-36 1h2m3 0h1m4 0h2m2 0h1m1 0h1m2 0h2m2 0h2m1 0h3m1 0h1m3 0h2m-35 1h3m2 0h3m3 0h1m2 0h3m1 0h4m3 0h1m1 0h2m2 0h1m1 0h2m-33 1h1m1 0h3m6 0h2m2 0h1m1 0h1m2 0h3m1 0h5m1 0h2m-36 1h2m1 0h3m4 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h2m-36 1h2m1 0h10m1 0h3m1 0h2m1 0h2m1 0h4m1 0h1m2 0h5m-37 1h2m5 0h4m3 0h2m3 0h3m2 0h1m4 0h1m1 0h2m2 0h2m-34 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m1 0h4m1 0h1m2 0h2m-37 1h4m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m1 0h1m2 0h4m2 0h1m1 0h1m1 0h3m-35 1h1m2 0h3m4 0h1m2 0h3m1 0h1m1 0h1m1 0h1m4 0h3m3 0h2m1 0h1m-32 1h1m4 0h1m1 0h1m1 0h2m4 0h1m5 0h5m2 0h1m1 0h2m-37 1h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h5m1 0h3m1 0h3m1 0h5m-37 1h2m1 0h2m5 0h3m2 0h3m3 0h1m2 0h1m5 0h2m1 0h1m1 0h1m-36 1h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h4m-37 1h1m3 0h2m2 0h2m2 0h2m2 0h1m4 0h1m1 0h2m2 0h2m1 0h2m1 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h8m1 0h1m-29 1h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h6m1 0h1m3 0h1m1 0h2m-36 1h7m3 0h1m1 0h1m2 0h3m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m5 0h9m1 0h1m2 0h2m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h4m2 0h1m1 0h1m3 0h10m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h4m5 0h4m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m1 0h1m5 0h1m3 0h1m1 0h4m-37 1h1m5 0h1m2 0h3m3 0h1m3 0h3m2 0h1m1 0h3m2 0h2m3 0h1m-37 1h7m1 0h1m4 0h1m1 0h5m2 0h1m2 0h1m1 0h1m2 0h3m1 0h3"/></svg></div></div>
+          <p class="qrcap">Scan to pay ₹<span class="amt">59</span><small>with any UPI app</small></p>
+          <div class="apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Any bank app</span></div>
+          <a class="gbtn solid full" id="payBtn" href="#" style="margin-top:22px">On your phone? Tap to pay ₹<span class="amt">59</span></a>
+          <div id="cardBlock" class="hide">
+            <div class="or">or</div>
+            <a class="ghost" id="cardBtn" href="#" target="_blank" rel="noopener" style="margin-top:8px">💳 Pay ₹<span class="amt">59</span> by debit / credit card</a>
+          </div>
+          <button class="ghost" type="button" id="paid" style="margin-top:22px">I've paid, next step →</button>
+        </div>
+
+        <!-- Step 3 -->
+        <form id="s3" class="pane hide" novalidate>
+          <div class="stitle">Confirm your payment</div>
+          <div class="shint">Paste the 12-digit UTR so I can match your payment.</div>
+          <label for="utr">UPI transaction ID (UTR)</label>
+          <input id="utr" inputmode="numeric" placeholder="e.g. 4012 3456 7890" required>
+          <p class="small">In your UPI app, open the payment. It's called "UPI Ref No.", "UTR" or "Transaction ID".</p>
+          <p class="err hide" id="e3"></p>
+          <button class="gbtn solid full" type="submit" id="submitBtn">Complete registration</button>
+          <button class="ghost" type="button" id="back">← Back to payment</button>
+        </form>
+
+        <!-- Done -->
+        <div id="s4" class="pane done hide">
+          <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="stitle">You're in! 🎉</div>
+          <p>Once your payment is checked, the webinar link comes to your WhatsApp before Sunday, 3 Jan, 3 PM.</p>
+          <a class="gbtn solid full" id="waBtn" href="#" target="_blank" rel="noopener" style="margin-top:18px">Send confirmation on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">FAQs</p>
+    <h2>Questions</h2>
+    <div class="faq" style="margin-top:28px">
+      <details class="card"><summary>I'm a complete beginner. Is this for me?</summary><p>Yes. I start from the basics and show every step on screen. You don't need to know coding or DaVinci.</p></details>
+      <details class="card"><summary>Do I need to buy Claude?</summary><p>It helps, but no. I'll show a cheaper alternative model if you can't pay for Claude every month.</p></details>
+      <details class="card"><summary>How do I get the webinar link?</summary><p>After your payment is checked, I'll send the link to the WhatsApp number you entered, before Sunday 3 PM.</p></details>
+      <details class="card"><summary>Can I do this beside my job or college?</summary><p>Yes. That's the point: you can edit for clients or your own content in a few hours a week.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brandtxt">MMH<span>GALAXYY</span></div>
+    <p style="margin-top:12px">Questions? <a href="https://wa.me/919949601156">Message me on WhatsApp</a> · <a href="mailto:mmhgalaxyy@gmail.com">mmhgalaxyy@gmail.com</a></p>
+    <p style="margin-top:6px">&copy; 2026 MMHgalaxyy · <a href="https://mmhgalaxyy.com/">mmhgalaxyy.com</a></p>
+  </footer>
+</main>
+
+<div class="sticky" id="sticky"><a class="gbtn solid" href="#register">Reserve my seat · ₹<span class="amt">59</span></a></div>
+
+<script>
+  // ===== CONFIG: change PRICE to 99 once 30 seats are sold (python build.py 99) =====
+  const PRICE = 59;
+  const UPI = "9949601156@ibl";
+  const PAYEE = "MMH";
+  const WA = "919949601156";
+  const MAILTO = "mmhgalaxyy@gmail.com";
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbzzTPWVFjK0yB21_RvCUGLA7ZgmeRSH8zG83m1tNWe_eWUhkmyyZ7O_RcBaqxvtS0MvSQ/exec";  // Google Apps Script web-app URL; empty = no sheet
+  const CARD_LINK = "";   // Razorpay payment-page link; empty = card button hidden
+  const START = new Date("2027-01-03T15:00:00+05:30");
+  // ==================================================================================
+
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('.amt').forEach(e => e.textContent = PRICE);
+  if (PRICE >= 99) { $('strike').style.display = 'none'; $('tag').textContent = 'Regular price'; $('priceNote').textContent = 'Early-bird seats are sold out.'; }
+
+  // countdown
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    let s = Math.max(0, Math.floor((START - Date.now()) / 1000));
+    $('cd-d').textContent = pad(Math.floor(s / 86400)); s %= 86400;
+    $('cd-h').textContent = pad(Math.floor(s / 3600)); s %= 3600;
+    $('cd-m').textContent = pad(Math.floor(s / 60));
+    $('cd-s').textContent = pad(s % 60);
+  };
+  tick(); setInterval(tick, 1000);
+
+  // sticky mobile button: show while the register block is off screen
+  const reg = $('register');
+  new IntersectionObserver(([e]) => $('sticky').classList.toggle('show', !e.isIntersecting && window.scrollY > 300))
+    .observe(reg);
+  window.addEventListener('scroll', () => { if (window.scrollY < 300) $('sticky').classList.remove('show'); }, {passive: true});
+
+  $('payBtn').href = `upi://pay?pa=${UPI}&pn=${encodeURIComponent(PAYEE)}&am=${PRICE}&cu=INR&tn=${encodeURIComponent('MMH Webinar')}`;
+
+  const data = {};
+  const go = n => {
+    ['s1','s2','s3','s4'].forEach((id, i) => $(id).classList.toggle('hide', i !== n - 1));
+    ['p1','p2','p3'].forEach((id, i) => $(id).classList.toggle('on', i < Math.min(n, 3)));
+    $('register').scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  const err = (id, msg) => { $(id).textContent = msg; $(id).classList.toggle('hide', !msg); };
+
+  $('s1').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('name').value.trim();
+    const phone = $('phone').value.replace(/\D/g, '').slice(-10);
+    const email = $('email').value.trim();
+    if (name.length < 2) return err('e1', 'Please enter your name.');
+    if (phone.length !== 10) return err('e1', 'Please enter a 10-digit WhatsApp number.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return err('e1', 'Please enter a valid email.');
+    err('e1', '');
+    Object.assign(data, {name, phone, email});
+    go(2);
+  });
+
+  if (CARD_LINK) { $('cardBtn').href = CARD_LINK; $('cardBlock').classList.remove('hide'); }
+  $('paid').addEventListener('click', () => go(3));
+  $('back').addEventListener('click', () => go(2));
+
+  $('s3').addEventListener('submit', async e => {
+    e.preventDefault();
+    const utr = $('utr').value.replace(/\s/g, '');
+    if (!/^\d{12}$/.test(utr)) return err('e3', 'The UTR is a 12-digit number. Please check it in your UPI app.');
+    err('e3', '');
+    data.utr = utr;
+    $('submitBtn').disabled = true; $('submitBtn').textContent = 'Saving...';
+    // never let a slow service block the buyer: each request gets 8 s, both run in parallel
+    const timed = (url, opts) => { const c = new AbortController(); setTimeout(() => c.abort(), 8000); return fetch(url, {...opts, signal: c.signal}); };
+    const jobs = [];
+    if (SHEET_URL) jobs.push(timed(SHEET_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({name: data.name, phone: data.phone, email: data.email, amount: PRICE, utr: data.utr})}));
+    jobs.push(timed(`https://formsubmit.co/ajax/${MAILTO}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          _subject: `Webinar registration: ${data.name} (₹${PRICE})`,
+          _template: 'table', _captcha: 'false',
+          Name: data.name, WhatsApp: data.phone, Email: data.email,
+          UTR: data.utr, Amount: `₹${PRICE}`,
+          Time: new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})
+        })
+      }));
+    await Promise.allSettled(jobs);  // WhatsApp confirmation below is the backup
+    const msg = `Hi MMH, I registered for the Claude editing webinar (Sun 3 Jan, 3 PM).\nName: ${data.name}\nWhatsApp: ${data.phone}\nEmail: ${data.email}\nPaid: ₹${PRICE}\nUTR: ${data.utr}`;
+    $('waBtn').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    go(4);
+  });
+</script>
+</body>
+</html>
