@@ -320,7 +320,8 @@
           <a class="gbtn solid full" id="payBtn" href="#" style="margin-top:22px">On your phone? Tap to pay ₹<span class="amt">59</span></a>
           <div id="cardBlock" class="hide">
             <div class="or">or</div>
-            <a class="ghost" id="cardBtn" href="#" target="_blank" rel="noopener" style="margin-top:8px">💳 Pay ₹<span class="amt">59</span> by debit / credit card</a>
+            <a class="ghost" id="cardBtn" href="#" target="_blank" rel="noopener" style="margin-top:8px">💳 <span>Pay ₹<span class="amt">59</span> by debit / credit card</span></a>
+            <p class="small" style="text-align:center">Opens Razorpay. Type <b>₹<span class="amt">59</span></b> as the amount, then pay by card. Keep the payment ID (pay_…) for the next step.</p>
           </div>
           <button class="ghost" type="button" id="paid" style="margin-top:22px">I've paid, next step →</button>
         </div>
@@ -328,10 +329,10 @@
         <!-- Step 3 -->
         <form id="s3" class="pane hide" novalidate>
           <div class="stitle">Confirm your payment</div>
-          <div class="shint">Paste the 12-digit UTR so I can match your payment.</div>
-          <label for="utr">UPI transaction ID (UTR)</label>
-          <input id="utr" inputmode="numeric" placeholder="e.g. 4012 3456 7890" required>
-          <p class="small">In your UPI app, open the payment. It's called "UPI Ref No.", "UTR" or "Transaction ID".</p>
+          <div class="shint">Paste the 12-digit UTR (or the Razorpay payment ID) so I can match your payment.</div>
+          <label for="utr">UPI transaction ID (UTR) or card payment ID</label>
+          <input id="utr" autocapitalize="off" autocomplete="off" placeholder="e.g. 4012 3456 7890" required>
+          <p class="small">In your UPI app, open the payment. It's called "UPI Ref No.", "UTR" or "Transaction ID". Paid by card? Paste the payment ID from Razorpay's receipt (starts with pay_).</p>
           <p class="err hide" id="e3"></p>
           <button class="gbtn solid full" type="submit" id="submitBtn">Complete registration</button>
           <button class="ghost" type="button" id="back">← Back to payment</button>
@@ -376,7 +377,7 @@
   const WA = "919949601156";
   const MAILTO = "mmhgalaxyy@gmail.com";
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbzzTPWVFjK0yB21_RvCUGLA7ZgmeRSH8zG83m1tNWe_eWUhkmyyZ7O_RcBaqxvtS0MvSQ/exec";  // Google Apps Script web-app URL; empty = no sheet
-  const CARD_LINK = "";   // Razorpay payment-page link; empty = card button hidden
+  const CARD_LINK = "https://razorpay.me/@mmhgalaxyy";   // Razorpay payment-page link; empty = card button hidden
   const START = new Date("2027-01-03T15:00:00+05:30");
   // ==================================================================================
 
@@ -443,8 +444,9 @@
 
   $('s3').addEventListener('submit', async e => {
     e.preventDefault();
-    const utr = $('utr').value.replace(/\s/g, '');
-    if (!/^\d{12}$/.test(utr)) return err('e3', 'The UTR is a 12-digit number. Please check it in your UPI app.');
+    let utr = $('utr').value.replace(/\s/g, '');
+    if (/^pay_[A-Za-z0-9]{14}$/i.test(utr)) utr = 'pay_' + utr.slice(4);
+    else if (!/^\d{12}$/.test(utr)) return err('e3', 'Enter the 12-digit UTR from your UPI app, or the card payment ID (pay_ + 14 characters) from Razorpay.');
     err('e3', '');
     data.utr = utr;
     $('submitBtn').disabled = true; $('submitBtn').textContent = 'Saving...';
