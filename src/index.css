@@ -31,7 +31,7 @@ body {
   position: relative;
 }
 
-/* HammadVS Inspired Breathing Tyndall Rays */
+/* Plain background gradient (diagonal rays removed, Mohammad 2026-12-28) */
 .bg-glows-container {
   position: fixed;
   top: 0;
@@ -41,68 +41,11 @@ body {
   pointer-events: none;
   z-index: -3;
   overflow: hidden;
+  background: radial-gradient(120% 85% at 50% -10%, #12124a 0%, #08081f 42%, #000 78%);
 }
 
 .glow {
-  position: absolute;
-  top: -50vh;
-  left: -50vw;
-  width: 200vw;
-  height: 200vh;
-  /* oversized for shifting without clipping */
-  -webkit-mask-image: radial-gradient(circle at 150vw 50vh, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 60vw);
-  mask-image: radial-gradient(circle at 150vw 50vh, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 60vw);
-  animation: breatheRays 12s ease-in-out infinite alternate;
-}
-
-.orb-1 {
-  background: repeating-linear-gradient(315deg,
-      transparent 0,
-      transparent 80px,
-      rgba(30, 58, 138, 0.4) 85px,
-      rgba(30, 64, 175, 0.6) 120px,
-      transparent 125px,
-      transparent 300px);
-  animation-delay: 0s;
-}
-
-.orb-2 {
-  background: repeating-linear-gradient(315deg,
-      transparent 0,
-      transparent 150px,
-      rgba(23, 37, 84, 0.3) 150px,
-      rgba(30, 58, 138, 0.5) 180px,
-      transparent 185px,
-      transparent 220px);
-  animation-delay: -4s;
-}
-
-.orb-3 {
-  background: repeating-linear-gradient(315deg,
-      transparent 0,
-      transparent 40px,
-      rgba(30, 64, 175, 0.7) 42px,
-      rgba(30, 58, 138, 0.3) 60px,
-      transparent 65px,
-      transparent 120px);
-  animation-delay: -8s;
-}
-
-@keyframes breatheRays {
-  0% {
-    transform: translateY(0) scale(1) translateX(0);
-    opacity: 0.15;
-  }
-
-  50% {
-    transform: translateY(3%) scale(1.05) translateX(-2%);
-    opacity: 0.3;
-  }
-
-  100% {
-    transform: translateY(-2%) scale(1.02) translateX(2%);
-    opacity: 0.2;
-  }
+  display: none;
 }
 
 /* Texture overlay for premium glassmorphism feel */
