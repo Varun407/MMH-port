@@ -341,7 +341,7 @@
         <div id="s4" class="pane done hide">
           <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
           <div class="stitle">You're in! 🎉</div>
-          <p>Once your payment is checked, the webinar link comes to your WhatsApp before Sunday, 3 Jan, 3 PM.</p>
+          <p>Check your email: a confirmation is on its way. Once your payment is checked, the Google Meet link comes to your email and WhatsApp before Sunday, 3 Jan, 3 PM.</p>
           <a class="gbtn solid full" id="waBtn" href="#" target="_blank" rel="noopener" style="margin-top:18px">Send confirmation on WhatsApp</a>
         </div>
       </div>
@@ -403,8 +403,21 @@
 
   $('payBtn').href = `upi://pay?pa=${UPI}&pn=${encodeURIComponent(PAYEE)}&am=${PRICE}&cu=INR&tn=${encodeURIComponent('MMH Webinar')}`;
 
+  // visit counter -> Google Sheet "Visits" (once per event per browser session)
+  const track = ev => {
+    if (!SHEET_URL) return;
+    try { if (sessionStorage.getItem('mmh-ev-' + ev)) return; sessionStorage.setItem('mmh-ev-' + ev, '1'); } catch (_) {}
+    try {
+      fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', keepalive: true, headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify({type: 'event', event: ev, page: location.hostname, ref: document.referrer || 'direct'})});
+    } catch (_) {}
+  };
+  track('visit');
+
   const data = {};
   const go = n => {
+    if (n === 2) track('payment-step');
+    if (n === 3) track('utr-step');
     ['s1','s2','s3','s4'].forEach((id, i) => $(id).classList.toggle('hide', i !== n - 1));
     ['p1','p2','p3'].forEach((id, i) => $(id).classList.toggle('on', i < Math.min(n, 3)));
     $('register').scrollIntoView({behavior: 'smooth', block: 'start'});
