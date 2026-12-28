@@ -164,6 +164,8 @@
   .gbtn, .gbtn *{font-family:Inter,sans-serif}
   .gbtn{gap:0;white-space:pre-wrap}
   .small{color:var(--dim);font-size:.84rem;margin-top:8px}
+  .spin{width:46px;height:46px;margin:18px auto 0;border-radius:50%;border:4px solid rgba(255,255,255,.1);border-top-color:#60a5fa;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
   .done{text-align:center;padding:10px 0}
   .tick{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);box-shadow:0 0 30px rgba(74,222,128,.2)}
   .done p{color:var(--muted);margin:8px 0 4px}
@@ -278,7 +280,7 @@
   <section id="register">
     <p class="kicker">Register</p>
     <h2>Book your <span class="accent">seat</span></h2>
-    <p class="sub">3 quick steps. Pay by UPI, get the link on WhatsApp.</p>
+    <p class="sub">Pay by UPI, card or netbanking. Your joining link appears the moment you pay.</p>
 
     <div class="reg">
       <div class="price">
@@ -307,43 +309,29 @@
           <label for="email">Email</label>
           <input id="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
           <p class="err hide" id="e1"></p>
-          <button class="gbtn solid full" type="submit">Continue to payment →</button>
+          <button class="gbtn solid full" type="submit" id="payBtn">Pay ₹<span class="amt">59</span> securely →</button>
+          <div class="apps" style="margin-top:14px"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Cards</span><span>Netbanking</span></div>
+          <p class="small" style="text-align:center;margin-top:10px">Secure payment by Razorpay. Your joining link shows up right after you pay.</p>
         </form>
 
-        <!-- Step 2 -->
-        <div id="s2" class="pane hide">
-          <div class="stitle">Pay ₹<span class="amt">59</span> by UPI</div>
-          <div class="shint">Scan the QR, or tap the button if you're on your phone.</div>
-          <div class="qrwrap"><div class="qr"><svg viewBox="0 0 370 370" class="segno"><path transform="scale(10)" class="qrline" stroke="#000" d="M0 0.5h7m2 0h1m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h7m-37 1h1m5 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m4 0h3m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h5m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h2m5 0h1m3 0h1m1 0h2m-28 1h1m1 0h5m4 0h2m1 0h2m2 0h5m1 0h3m1 0h1m1 0h5m-35 1h2m1 0h1m4 0h1m1 0h2m2 0h3m4 0h1m3 0h1m1 0h2m1 0h2m1 0h2m-35 1h1m1 0h1m2 0h2m1 0h2m1 0h3m3 0h1m2 0h1m2 0h2m2 0h1m3 0h1m3 0h2m-36 1h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m3 0h1m-34 1h6m1 0h2m5 0h1m4 0h4m1 0h2m1 0h4m2 0h1m-37 1h4m3 0h2m2 0h2m1 0h1m1 0h3m1 0h2m4 0h1m2 0h1m1 0h1m1 0h2m1 0h1m-36 1h2m3 0h1m4 0h2m2 0h1m1 0h1m2 0h2m2 0h2m1 0h3m1 0h1m3 0h2m-35 1h3m2 0h3m3 0h1m2 0h3m1 0h4m3 0h1m1 0h2m2 0h1m1 0h2m-33 1h1m1 0h3m6 0h2m2 0h1m1 0h1m2 0h3m1 0h5m1 0h2m-36 1h2m1 0h3m4 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m3 0h2m-36 1h2m1 0h10m1 0h3m1 0h2m1 0h2m1 0h4m1 0h1m2 0h5m-37 1h2m5 0h4m3 0h2m3 0h3m2 0h1m4 0h1m1 0h2m2 0h2m-34 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1m1 0h4m1 0h1m2 0h2m-37 1h4m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m1 0h1m2 0h4m2 0h1m1 0h1m1 0h3m-35 1h1m2 0h3m4 0h1m2 0h3m1 0h1m1 0h1m1 0h1m4 0h3m3 0h2m1 0h1m-32 1h1m4 0h1m1 0h1m1 0h2m4 0h1m5 0h5m2 0h1m1 0h2m-37 1h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h5m1 0h3m1 0h3m1 0h5m-37 1h2m1 0h2m5 0h3m2 0h3m3 0h1m2 0h1m5 0h2m1 0h1m1 0h1m-36 1h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h4m-37 1h1m3 0h2m2 0h2m2 0h2m2 0h1m4 0h1m1 0h2m2 0h2m1 0h2m1 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h3m1 0h1m1 0h1m2 0h1m1 0h8m1 0h1m-29 1h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h6m1 0h1m3 0h1m1 0h2m-36 1h7m3 0h1m1 0h1m2 0h3m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m5 0h9m1 0h1m2 0h2m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h4m2 0h1m1 0h1m3 0h10m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m1 0h2m1 0h4m5 0h4m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m1 0h1m5 0h1m3 0h1m1 0h4m-37 1h1m5 0h1m2 0h3m3 0h1m3 0h3m2 0h1m1 0h3m2 0h2m3 0h1m-37 1h7m1 0h1m4 0h1m1 0h5m2 0h1m2 0h1m1 0h1m2 0h3m1 0h3"/></svg></div></div>
-          <p class="qrcap">Scan to pay ₹<span class="amt">59</span><small>with any UPI app</small></p>
-          <div class="apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Any bank app</span></div>
-          <a class="gbtn solid full" id="payBtn" href="#" style="margin-top:22px">On your phone? Tap to pay ₹<span class="amt">59</span></a>
-          <div id="cardBlock" class="hide">
-            <div class="or">or</div>
-            <a class="ghost" id="cardBtn" href="#" target="_blank" rel="noopener" style="margin-top:8px">💳 <span>Pay ₹<span class="amt">59</span> by debit / credit card</span></a>
-            <p class="small" style="text-align:center">Opens Razorpay. Type <b>₹<span class="amt">59</span></b> as the amount, then pay by card. Keep the payment ID (pay_…) for the next step.</p>
-          </div>
-          <button class="ghost" type="button" id="paid" style="margin-top:22px">I've paid, next step →</button>
+        <!-- Step 2: checking -->
+        <div id="s2" class="pane hide" style="text-align:center">
+          <div class="spin"></div>
+          <div class="stitle" style="margin-top:18px">Confirming your payment…</div>
+          <div class="shint">Please don't close this page. It takes a few seconds.</div>
+          <p class="err hide" id="e2"></p>
+          <button class="ghost hide" type="button" id="retry" style="margin-top:14px">Check again</button>
         </div>
 
-        <!-- Step 3 -->
-        <form id="s3" class="pane hide" novalidate>
-          <div class="stitle">Confirm your payment</div>
-          <div class="shint">Paste the 12-digit UTR (or the Razorpay payment ID) so I can match your payment.</div>
-          <label for="utr">UPI transaction ID (UTR) or card payment ID</label>
-          <input id="utr" autocapitalize="off" autocomplete="off" placeholder="e.g. 4012 3456 7890" required>
-          <p class="small">In your UPI app, open the payment. It's called "UPI Ref No.", "UTR" or "Transaction ID". Paid by card? Paste the payment ID from Razorpay's receipt (starts with pay_).</p>
-          <p class="err hide" id="e3"></p>
-          <button class="gbtn solid full" type="submit" id="submitBtn">Complete registration</button>
-          <button class="ghost" type="button" id="back">← Back to payment</button>
-        </form>
-
-        <!-- Done -->
+        <!-- Step 3: done -->
         <div id="s4" class="pane done hide">
           <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <div class="stitle">You're in! 🎉</div>
-          <p>Check your email: a confirmation is on its way. Once your payment is checked, the Google Meet link comes to your email and WhatsApp before Sunday, 3 Jan, 3 PM.</p>
-          <a class="gbtn solid full" id="waBtn" href="#" target="_blank" rel="noopener" style="margin-top:18px">Send confirmation on WhatsApp</a>
+          <div class="stitle">Payment done. You're in! 🎉</div>
+          <p><b id="whenTxt">Sunday, 3 January 2027 · 3:00 PM IST</b><br>We've also emailed this link to you.</p>
+          <a class="gbtn solid full" id="meetBtn" href="#" target="_blank" rel="noopener" style="margin-top:18px">Join on Google Meet</a>
+          <p class="small" style="text-align:center;word-break:break-all" id="meetTxt"></p>
+          <a class="ghost" id="calBtn" href="#" target="_blank" rel="noopener" style="margin-top:10px">Add to Google Calendar</a>
+          <a class="ghost" id="waBtn" href="#" target="_blank" rel="noopener" style="margin-top:10px">Save the link on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -355,7 +343,7 @@
     <div class="faq" style="margin-top:28px">
       <details class="card"><summary>I'm a complete beginner. Is this for me?</summary><p>Yes. I start from the basics and show every step on screen. You don't need to know coding or DaVinci.</p></details>
       <details class="card"><summary>Do I need to buy Claude?</summary><p>It helps, but no. I'll show a cheaper alternative model if you can't pay for Claude every month.</p></details>
-      <details class="card"><summary>How do I get the webinar link?</summary><p>After your payment is checked, I'll send the link to the WhatsApp number you entered, before Sunday 3 PM.</p></details>
+      <details class="card"><summary>How do I get the webinar link?</summary><p>Right after you pay, the Google Meet link appears on this page and is emailed to you. You can also save it to WhatsApp and your calendar.</p></details>
       <details class="card"><summary>Can I do this beside my job or college?</summary><p>Yes. That's the point: you can edit for clients or your own content in a few hours a week.</p></details>
     </div>
   </section>
@@ -371,13 +359,8 @@
 
 <script>
   // ===== CONFIG: change PRICE to 99 once 30 seats are sold (python build.py 99) =====
-  const PRICE = 59;
-  const UPI = "9949601156@ibl";
-  const PAYEE = "MMH";
-  const WA = "919949601156";
-  const MAILTO = "mmhgalaxyy@gmail.com";
-  const SHEET_URL = "https://script.google.com/macros/s/AKfycbzzTPWVFjK0yB21_RvCUGLA7ZgmeRSH8zG83m1tNWe_eWUhkmyyZ7O_RcBaqxvtS0MvSQ/exec";  // Google Apps Script web-app URL; empty = no sheet
-  const CARD_LINK = "https://razorpay.me/@mmhgalaxyy";   // Razorpay payment-page link; empty = card button hidden
+  const PRICE = 59;        // display only: the real price is decided by the Google script
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbzzTPWVFjK0yB21_RvCUGLA7ZgmeRSH8zG83m1tNWe_eWUhkmyyZ7O_RcBaqxvtS0MvSQ/exec";  // Google Apps Script web app: creates Razorpay orders + verifies payments
   const START = new Date("2027-01-03T15:00:00+05:30");
   // ==================================================================================
 
@@ -402,8 +385,6 @@
     .observe(reg);
   window.addEventListener('scroll', () => { if (window.scrollY < 300) $('sticky').classList.remove('show'); }, {passive: true});
 
-  $('payBtn').href = `upi://pay?pa=${UPI}&pn=${encodeURIComponent(PAYEE)}&am=${PRICE}&cu=INR&tn=${encodeURIComponent('MMH Webinar')}`;
-
   // visit counter -> Google Sheet "Visits" (once per event per browser session)
   const track = ev => {
     if (!SHEET_URL) return;
@@ -415,17 +396,43 @@
   };
   track('visit');
 
-  const data = {};
+  // ---- payment: Razorpay Checkout (UPI / QR / cards / netbanking), verified by the Google script ----
+  const panes = {1: 's1', 2: 's2', 3: 's4'};
   const go = n => {
-    if (n === 2) track('payment-step');
-    if (n === 3) track('utr-step');
-    ['s1','s2','s3','s4'].forEach((id, i) => $(id).classList.toggle('hide', i !== n - 1));
-    ['p1','p2','p3'].forEach((id, i) => $(id).classList.toggle('on', i < Math.min(n, 3)));
+    Object.entries(panes).forEach(([k, id]) => $(id).classList.toggle('hide', +k !== n));
+    ['p1','p2','p3'].forEach((id, i) => $(id).classList.toggle('on', i < n));
     $('register').scrollIntoView({behavior: 'smooth', block: 'start'});
   };
   const err = (id, msg) => { $(id).textContent = msg; $(id).classList.toggle('hide', !msg); };
+  const api = async body => {  // readable JSON from the Apps Script web app (simple text/plain POST, no preflight)
+    const r = await fetch(SHEET_URL, {method: 'POST', body: JSON.stringify(body)});
+    return r.json();
+  };
+  const showDone = d => {
+    $('meetBtn').href = d.meet; $('meetTxt').textContent = d.meet; $('calBtn').href = d.cal;
+    if (d.when) $('whenTxt').textContent = d.when;
+    const t = `MMH Live Webinar: Edit videos like a pro with Claude\n${d.when}\nJoin: ${d.meet}`;
+    $('waBtn').href = `https://wa.me/?text=${encodeURIComponent(t)}`;
+    try { localStorage.setItem('mmh-paid', JSON.stringify(d)); localStorage.removeItem('mmh-order'); } catch (_) {}
+    track('paid'); go(3);
+  };
+  const checkOrder = async (orderId, tries = 1) => {
+    go(2); err('e2', ''); $('retry').classList.add('hide');
+    for (let i = 0; i < tries; i++) {
+      try { const d = await api({type: 'status', order_id: orderId}); if (d.paid) return showDone(d); } catch (_) {}
+      await new Promise(r => setTimeout(r, 4000));
+    }
+    err('e2', "We couldn't see a completed payment yet. If money left your account, wait a minute and tap Check again. It's also checked automatically, and the link will be emailed to you.");
+    $('retry').classList.remove('hide');
+  };
+  $('retry').addEventListener('click', () => { const o = localStorage.getItem('mmh-order'); if (o) checkOrder(o, 3); });
 
-  $('s1').addEventListener('submit', e => {
+  const rzpReady = new Promise((ok, bad) => {
+    const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    s.onload = ok; s.onerror = bad; document.head.appendChild(s);
+  });
+
+  $('s1').addEventListener('submit', async e => {
     e.preventDefault();
     const name = $('name').value.trim();
     const phone = $('phone').value.replace(/\D/g, '').slice(-10);
@@ -434,43 +441,45 @@
     if (phone.length !== 10) return err('e1', 'Please enter a 10-digit WhatsApp number.');
     if (!/^\S+@\S+\.\S+$/.test(email)) return err('e1', 'Please enter a valid email.');
     err('e1', '');
-    Object.assign(data, {name, phone, email});
-    go(2);
+    const btn = $('payBtn'), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Opening secure payment…';
+    track('payment-step');
+    try {
+      const [o] = await Promise.all([api({type: 'order', name, phone, email}), rzpReady]);
+      if (!o.ok) throw new Error(o.error || 'Could not start the payment.');
+      document.querySelectorAll('.amt').forEach(x => x.textContent = o.amount);
+      try { localStorage.setItem('mmh-order', o.order_id); } catch (_) {}
+      const rzp = new Razorpay({
+        key: o.key, order_id: o.order_id, amount: o.amount * 100, currency: 'INR',
+        name: 'MMH Galaxyy', description: 'Live webinar · Sun 3 Jan, 3 PM IST',
+        image: location.origin + '/logo.png',
+        prefill: {name, email, contact: '+91' + phone},
+        notes: {name, phone, email}, theme: {color: '#4444f4'},
+        handler: async r => {
+          go(2);
+          try {
+            const d = await api({type: 'verify', order_id: r.razorpay_order_id, payment_id: r.razorpay_payment_id, signature: r.razorpay_signature});
+            if (d.paid) return showDone(d);
+            throw new Error(d.error);
+          } catch (_) { checkOrder(r.razorpay_order_id, 4); }
+        },
+        modal: {ondismiss: () => { btn.disabled = false; btn.innerHTML = label; err('e1', 'Payment was not completed. Tap Pay to try again.'); }}
+      });
+      rzp.on('payment.failed', r => err('e1', 'Payment failed: ' + ((r.error && r.error.description) || 'please try again.')));
+      rzp.open();
+    } catch (x) {
+      btn.disabled = false; btn.innerHTML = label;
+      err('e1', (x && x.message) || 'Something went wrong. Please try again.');
+    }
   });
 
-  if (CARD_LINK) { $('cardBtn').href = CARD_LINK; $('cardBlock').classList.remove('hide'); }
-  $('paid').addEventListener('click', () => go(3));
-  $('back').addEventListener('click', () => go(2));
-
-  $('s3').addEventListener('submit', async e => {
-    e.preventDefault();
-    let utr = $('utr').value.replace(/\s/g, '');
-    if (/^pay_[A-Za-z0-9]{14}$/i.test(utr)) utr = 'pay_' + utr.slice(4);
-    else if (!/^\d{12}$/.test(utr)) return err('e3', 'Enter the 12-digit UTR from your UPI app, or the card payment ID (pay_ + 14 characters) from Razorpay.');
-    err('e3', '');
-    data.utr = utr;
-    $('submitBtn').disabled = true; $('submitBtn').textContent = 'Saving...';
-    // never let a slow service block the buyer: each request gets 8 s, both run in parallel
-    const timed = (url, opts) => { const c = new AbortController(); setTimeout(() => c.abort(), 8000); return fetch(url, {...opts, signal: c.signal}); };
-    const jobs = [];
-    if (SHEET_URL) jobs.push(timed(SHEET_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({name: data.name, phone: data.phone, email: data.email, amount: PRICE, utr: data.utr})}));
-    jobs.push(timed(`https://formsubmit.co/ajax/${MAILTO}`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({
-          _subject: `Webinar registration: ${data.name} (₹${PRICE})`,
-          _template: 'table', _captcha: 'false',
-          Name: data.name, WhatsApp: data.phone, Email: data.email,
-          UTR: data.utr, Amount: `₹${PRICE}`,
-          Time: new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})
-        })
-      }));
-    await Promise.allSettled(jobs);  // WhatsApp confirmation below is the backup
-    const msg = `Hi MMH, I registered for the Claude editing webinar (Sun 3 Jan, 3 PM).\nName: ${data.name}\nWhatsApp: ${data.phone}\nEmail: ${data.email}\nPaid: ₹${PRICE}\nUTR: ${data.utr}`;
-    $('waBtn').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-    go(4);
-  });
+  // came back after paying (closed tab / reload): show the link or re-check the open order
+  try {
+    const paid = JSON.parse(localStorage.getItem('mmh-paid') || 'null');
+    const open = localStorage.getItem('mmh-order');
+    if (paid && paid.meet) showDone(paid);
+    else if (open) api({type: 'status', order_id: open}).then(d => { if (d.paid) showDone(d); }).catch(() => {});
+  } catch (_) {}
 </script>
 </body>
 </html>
